@@ -16,3 +16,5 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo 
 - Quay nhiều tab cùng lúc.
 - Biểu tượng, ảnh + mô tả cho Chrome Web Store, trang chính sách quyền riêng tư, `dong-goi.sh`. Tiện ích bản 1.0.0.
 - Chrome sập / máy tắt giữa lúc quay: lần mở Chrome sau tự lưu phần đã quay thành file `… (khôi phục).mp4`.
+### Sửa
+- Quay lâu không còn tăng RAM: trước đây Chrome giữ lại dữ liệu từng đoạn 1 giây (~22 MB/phút, 1 tiếng = +1,3 GB) vì trang ghi không bao giờ thu gom rác.

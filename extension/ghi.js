@@ -17,8 +17,28 @@ let loa; // AudioContext phát lại tiếng tab (tabCapture làm tab im tiếng
 let dangBatDau = 0;
 const ranh = () => !dangGhi.size && !tenDangDung.size && !dangBatDau;
 
-function chonKieu() {
-  return KIEU.find(([k]) => MediaRecorder.isTypeSupported(k)) || ['', 'webm'];
+// Mỗi đoạn 1 giây MediaRecorder trả về 1 Blob; dữ liệu Blob nằm trong tiến trình
+// browser của Chrome cho tới khi V8 thu gom đối tượng Blob ở trang này. Trang ghi
+// gần như không cấp phát gì nên V8 không bao giờ chạy GC → RAM tăng ~22 MB/phút
+// (đo 1/12: 1 tiếng = +1,3 GB). Tạo chút rác ngắn hạn mỗi 10 giây để V8 dọn
+// (scavenge) các Blob đã ghi xong ra đĩa → RAM đứng yên.
+let henDonRac = null;
+function donRac() {
+  let rac = [];
+  for (let i = 0; i < 200_000; i++) rac.push({ i });
+  rac = null;
+}
+function capNhatDonRac() {
+  if (dangGhi.size && !henDonRac) henDonRac = setInterval(donRac, 10_000);
+  if (!dangGhi.size && henDonRac) {
+    clearInterval(henDonRac);
+    henDonRac = null;
+  }
+}
+
+function chonKieu(dinhDang) {
+  const ds = dinhDang === 'webm' ? KIEU.filter(([, d]) => d === 'webm') : KIEU;
+  return ds.find(([k]) => MediaRecorder.isTypeSupported(k)) || ['', 'webm'];
 }
 
 function tenFile(tieuDe) {
@@ -53,7 +73,7 @@ async function batDau(m) {
   }
 }
 
-async function batDau2({ tabId, streamId, title, thuMuc, rong = 1920, cao = 1080, bitrate = 6_000_000, micro }) {
+async function batDau2({ tabId, streamId, title, thuMuc, rong = 1920, cao = 1080, bitrate = 6_000_000, micro, dinhDang }) {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
     video: {
@@ -70,14 +90,14 @@ async function batDau2({ tabId, streamId, title, thuMuc, rong = 1920, cao = 1080
   });
 
   try {
-    return await ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro });
+    return await ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro, dinhDang });
   } catch (e) {
     stream.getTracks().forEach((t) => t.stop());
     throw e;
   }
 }
 
-async function ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro }) {
+async function ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro, dinhDang }) {
   loa ||= new AudioContext();
   const nguon = loa.createMediaStreamSource(stream);
   nguon.connect(loa.destination); // vẫn nghe tiếng tab trong lúc quay
@@ -101,7 +121,7 @@ async function ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro }) {
   }
   const ghiStream = new MediaStream([...stream.getVideoTracks(), ...amThanh]);
 
-  const [mime, duoi] = chonKieu();
+  const [mime, duoi] = chonKieu(dinhDang);
   const goc = tenFile(title);
   const tenOpfs = `${Date.now()}_${tabId}_${goc}.${duoi}`;
   tenDangDung.add(tenOpfs);
@@ -116,6 +136,7 @@ async function ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro }) {
   });
   const phien = { rec, stream, mic, nguon, fh, ghi, tenOpfs, hang: Promise.resolve(), loi: null };
   dangGhi.set(tabId, phien);
+  capNhatDonRac();
 
   rec.ondataavailable = (e) => {
     if (!e.data.size) return;
@@ -144,6 +165,7 @@ function dung(tabId) {
 
 async function ketThuc(tabId, p, filename) {
   dangGhi.delete(tabId);
+  capNhatDonRac();
   p.stream.getTracks().forEach((t) => t.stop());
   p.mic?.getTracks().forEach((t) => t.stop());
   p.nguon.disconnect();

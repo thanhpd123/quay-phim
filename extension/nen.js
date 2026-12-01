@@ -7,6 +7,7 @@ const MAC_DINH = {
   hoiNoiLuu: false, // hiện hộp chọn nơi lưu mỗi lần
   chatLuong: '1080', // '1080' | '720'
   micro: false, // ghi thêm giọng từ micro
+  dinhDang: 'mp4', // 'mp4' | 'webm'
   phongTo: true, // video phủ kín tab khi quay
   tuDung: true, // tự dừng khi video hết
 };
@@ -125,6 +126,7 @@ async function toggle(tab) {
       title: tab.title || '',
       thuMuc: cd.thuMuc,
       micro: cd.micro,
+      dinhDang: cd.dinhDang,
       ...kichThuoc(tab, cd.chatLuong),
     });
     if (!r?.ok) throw new Error(r?.msg || 'không bắt đầu quay được');
