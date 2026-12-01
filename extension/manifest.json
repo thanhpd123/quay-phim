@@ -1,10 +1,14 @@
 {
   "manifest_version": 3,
   "name": "Quay phim tab",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Bấm 1 nút để quay hình và tiếng của tab đang mở, lưu thành file MP4 trên máy. Không gửi dữ liệu đi đâu.",
   "minimum_chrome_version": "126",
-  "action": { "default_title": "Quay tab này (Ctrl+Shift+Y)" },
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": {
+    "default_title": "Quay tab này (Ctrl+Shift+Y)",
+    "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png" }
+  },
   "background": { "service_worker": "nen.js" },
   "options_ui": { "page": "tuy-chon.html", "open_in_tab": true },
   "permissions": ["activeTab", "scripting", "tabCapture", "offscreen", "storage", "downloads"],

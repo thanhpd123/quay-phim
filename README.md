@@ -33,14 +33,22 @@ Tuỳ chọn: nhấp phải biểu tượng tiện ích → **Tuỳ chọn**.
 Phần đã quay được ghi dần ra ổ đĩa. Lần mở Chrome sau, tiện ích tự lưu nó thành `… (khôi phục).mp4` trong `Tải về/Quay phim/`.
 
 ## Giới hạn
-- Chromium bản không có mã H.264 ghi ra MP4 chứa VP9/Opus (vẫn mở được bằng VLC, mpv, trình duyệt). Google Chrome thường ghi H.264/AAC.
+- Định dạng: MP4 H.264. Tiếng AAC trên Windows/macOS; trên Linux Chrome không có bộ mã AAC nên tiếng là Opus (mở được bằng VLC, mpv, trình duyệt, Windows 10/11).
 - Video có bảo vệ bản quyền (DRM) quay ra màn hình đen — Chrome chặn, không sửa được.
 - Không quay được trang `chrome://` và Chrome Web Store.
 - Đang quay mà chuyển sang trang **khác tên miền** trong cùng tab: vẫn quay tiếp nhưng không tự phóng to / tự dừng nữa (Chrome chỉ cho tiện ích chạm vào trang lúc bạn bấm nút).
+
+## Phát triển
+- Đóng gói nộp Store: `./dong-goi.sh` → `dist/quay-phim-<bản>.zip`. Mọi câu trả lời khi nộp: `cua-hang/mo-ta.md`.
+- Chụp lại ảnh cửa hàng: `node cua-hang/chup.js` → `cua-hang/anh/`.
+- Trang chủ + chính sách quyền riêng tư (GitHub Pages, thư mục `docs/`): https://thanhpd123.github.io/quay-phim/
 
 ## Cấu trúc
 - `extension/nen.js`: service worker — bật/tắt, huy hiệu, lưu file.
 - `extension/ghi.html`, `ghi.js`: trang offscreen — ghi bằng `MediaRecorder`, phát lại tiếng ra loa, ghi từng đoạn vào bộ nhớ riêng của tiện ích (OPFS) rồi lưu ra `Tải về`.
 - `extension/phong-to.js`, `phong-to.css`: tiêm vào tab khi bắt đầu quay — tìm video lớn nhất, đưa lên top layer (Popover API) phủ kín tab, báo khi video hết.
 - `extension/tuy-chon.html`, `tuy-chon.js`: trang Tuỳ chọn (`chrome.storage.sync`).
+- `cua-hang/`: ảnh + mô tả nộp Chrome Web Store. `docs/`: GitHub Pages.
 - `khoi-phuc/`: phần lấy lại được từ bản cũ.
+
+Giấy phép MIT.

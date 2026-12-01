@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Biểu tượng 128: hình 96×96 + lề trong suốt 16px (hướng dẫn Chrome Web Store) -->
+  <rect x="16" y="16" width="96" height="96" rx="22" fill="#1f1d1a"/>
+  <!-- cửa sổ trình duyệt -->
+  <rect x="29" y="36" width="70" height="56" rx="7" fill="#f6f5f2"/>
+  <rect x="29" y="47" width="70" height="2" fill="#1f1d1a" opacity=".14"/>
+  <circle cx="36.5" cy="41.5" r="2" fill="#1f1d1a" opacity=".35"/>
+  <circle cx="43.5" cy="41.5" r="2" fill="#1f1d1a" opacity=".35"/>
+  <circle cx="50.5" cy="41.5" r="2" fill="#1f1d1a" opacity=".35"/>
+  <circle cx="64" cy="70" r="14" fill="#dc2626"/>
+</svg>

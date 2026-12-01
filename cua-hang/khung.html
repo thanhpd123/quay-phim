@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khung ảnh cửa hàng</title>
+<!-- Dựng ảnh cho Chrome Web Store: khung.html?so=1|2|3|4|o. Chụp bằng: node cua-hang/chup.js -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1c1b19;
+    background: radial-gradient(1200px 700px at 85% 110%, #fde3cf 0%, transparent 60%), #f6f5f2;
+    display: flex; align-items: center; gap: 56px; padding: 0 64px;
+  }
+  .chu { width: 330px; flex: none; }
+  .chu .so { font: 600 13px/1 system-ui; letter-spacing: .08em; text-transform: uppercase; color: #c2410c; margin-bottom: 16px; }
+  .chu h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin-bottom: 18px; }
+  .chu p { font-size: 18px; color: #57534e; }
+  .chu kbd { font: 600 14px ui-monospace, monospace; background: #fff; border: 1px solid #d6d3cd; border-bottom-width: 3px; border-radius: 6px; padding: 2px 7px; }
+
+  /* cửa sổ trình duyệt giả */
+  .cs { width: 770px; height: 590px; flex: none; border-radius: 12px; overflow: hidden; background: #fff;
+        box-shadow: 0 30px 60px -20px rgb(60 40 20 / .35), 0 0 0 1px rgb(0 0 0 / .08); display: flex; flex-direction: column; }
+  .the-tab { height: 40px; background: #e8e5df; display: flex; align-items: flex-end; padding: 0 12px; gap: 6px; }
+  .the-tab .dot { width: 11px; height: 11px; border-radius: 50%; background: #cfcac2; align-self: center; margin-right: 2px; }
+  .the-tab .tab { background: #fff; height: 32px; border-radius: 9px 9px 0 0; padding: 0 14px; display: flex; align-items: center;
+                  gap: 8px; font-size: 13px; width: 230px; margin-left: 10px; white-space: nowrap; overflow: hidden; }
+  .the-tab .tab i { width: 14px; height: 14px; border-radius: 3px; background: #4f46e5; flex: none; }
+  .the-tab .tab.mo { background: transparent; color: #78716c; width: 170px; margin-left: 0; }
+  .the-tab .tab.mo i { background: #a8a29e; }
+  .thanh { position: relative; z-index: 5; background: #fff; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid #ece9e4; }
+  .thanh .nut { width: 22px; height: 22px; border-radius: 50%; background: #f1efeb; }
+  .thanh .dia-chi { flex: 1; height: 30px; border-radius: 15px; background: #f1efeb; font-size: 13px; color: #57534e;
+                    display: flex; align-items: center; padding: 0 14px; }
+  .ext { position: relative; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; }
+  .ext img { width: 18px; height: 18px; }
+  .ext.sang { background: #fde3cf; box-shadow: 0 0 0 3px #fb923c; }
+  .ext .rec { position: absolute; right: -8px; bottom: -4px; background: #dc2626; color: #fff; font: 700 9px/1 system-ui;
+              padding: 3px 4px; border-radius: 4px; }
+  .goi-y { position: absolute; top: 40px; right: -6px; background: #1c1b19; color: #fff; font-size: 13px; white-space: nowrap;
+           padding: 8px 12px; border-radius: 8px; box-shadow: 0 8px 20px rgb(0 0 0 / .2); }
+  .goi-y::before { content: ""; position: absolute; top: -5px; right: 16px; width: 10px; height: 10px; background: #1c1b19; transform: rotate(45deg); }
+  .trang { flex: 1; position: relative; overflow: hidden; }
+
+  /* trang khoá học */
+  .khoa { padding: 22px 28px; display: grid; grid-template-columns: 1fr 190px; gap: 22px; height: 100%; }
+  .khoa h2 { font-size: 19px; margin: 12px 0 6px; }
+  .khoa .mo-ta { color: #78716c; font-size: 13px; }
+  .ds { display: flex; flex-direction: column; gap: 10px; }
+  .ds div { height: 52px; border-radius: 8px; background: #f5f3ef; display: flex; align-items: center; padding: 0 10px; gap: 10px; font-size: 12px; color: #57534e; }
+  .ds div b { width: 56px; height: 34px; border-radius: 5px; background: linear-gradient(135deg, #312e81, #7c3aed); flex: none; }
+  .ds div.dang { background: #ede9fe; color: #3730a3; font-weight: 600; }
+
+  /* "video" bài giảng tự vẽ */
+  .video { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9;
+           background: radial-gradient(circle at 18% 50%, #fbbf24 0 7%, #f59e0b 7.5%, rgb(251 191 36 / .25) 12%, transparent 24%),
+                       radial-gradient(ellipse at 70% 30%, #1e1b4b, #0b0a1f 70%); }
+  .video .q { position: absolute; border: 1.5px solid rgb(255 255 255 / .18); border-radius: 50%; left: 18%; top: 50%; transform: translate(-50%, -50%); }
+  .video .h { position: absolute; border-radius: 50%; }
+  .video .tieu-de { position: absolute; left: 6%; bottom: 9%; color: #fff; }
+  .video .tieu-de small { display: block; font-size: .5em; opacity: .7; letter-spacing: .08em; text-transform: uppercase; }
+  .video .thanh-chay { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / .2); }
+  .video .thanh-chay i { display: block; height: 100%; width: 38%; background: #f97316; }
+  .video .sao { position: absolute; inset: 0; background-image:
+      radial-gradient(1.5px 1.5px at 62% 20%, #fff8, transparent), radial-gradient(1px 1px at 80% 64%, #fff8, transparent),
+      radial-gradient(1.5px 1.5px at 92% 14%, #fff6, transparent), radial-gradient(1px 1px at 45% 80%, #fff6, transparent),
+      radial-gradient(1px 1px at 52% 40%, #fff9, transparent), radial-gradient(1.5px 1.5px at 74% 88%, #fff6, transparent); }
+  .phu-kin { position: absolute; inset: 0; border-radius: 0; aspect-ratio: auto; }
+  .phu-kin .tieu-de { font-size: 30px; }
+
+  /* thư mục */
+  .thu-muc { padding: 18px 24px; }
+  .duong { font-size: 14px; color: #57534e; margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+  .duong b { color: #1c1b19; }
+  .tep { display: grid; grid-template-columns: 1fr 120px 90px; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 8px; font-size: 14px; }
+  .tep:nth-child(odd) { background: #faf9f7; }
+  .tep.dau { color: #78716c; font-size: 12px; background: none; padding-top: 0; }
+  .tep .ten { display: flex; align-items: center; gap: 12px; }
+  .tep .ten i { width: 46px; height: 28px; border-radius: 4px; flex: none; background: linear-gradient(135deg, #0b0a1f, #312e81); position: relative; }
+  .tep .ten i::after { content: ""; position: absolute; left: 19px; top: 8px; border: 6px solid transparent; border-left: 9px solid #fff; border-right: 0; }
+  .tep.moi { background: #fff1e8; box-shadow: inset 0 0 0 1.5px #fb923c; }
+  .tep span { color: #78716c; }
+  .tai-xong { position: absolute; right: 18px; bottom: 18px; background: #1c1b19; color: #fff; border-radius: 10px; padding: 12px 16px; font-size: 14px;
+              display: flex; gap: 12px; align-items: center; box-shadow: 0 10px 30px rgb(0 0 0 / .25); }
+  .tai-xong i { width: 22px; height: 22px; border-radius: 50%; background: #16a34a; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+
+  iframe { border: 0; width: 987px; height: 649px; transform: scale(.78); transform-origin: 0 0; }
+
+  /* ô quảng cáo 440×280 */
+  body.o { width: 440px; height: 280px; padding: 0 34px; gap: 22px;
+           background: radial-gradient(420px 300px at 0% 0%, #f97316 0%, transparent 70%), linear-gradient(135deg, #c2410c, #7c2d12); color: #fff; }
+  body.o img { width: 104px; height: 104px; flex: none; margin: -12px; }
+  body.o h1 { font-size: 32px; letter-spacing: -.02em; line-height: 1.1; margin-bottom: 8px; }
+  body.o p { color: #ffedd5; font-size: 15px; }
+  body.o img { filter: drop-shadow(0 8px 16px rgb(0 0 0 / .3)); }
+</style>
+</head>
+<body>
+<script>
+  const so = new URLSearchParams(location.search).get('so') || '1';
+  const icon = '../extension/icon-32.png';
+  const video = (phuKin) => `
+    <div class="video${phuKin ? ' phu-kin' : ''}">
+      <div class="sao"></div>
+      <div class="q" style="width:34%;aspect-ratio:1"></div><div class="q" style="width:56%;aspect-ratio:1"></div><div class="q" style="width:80%;aspect-ratio:1"></div>
+      <div class="h" style="width:2.6%;aspect-ratio:1;left:33.5%;top:40%;background:#94a3b8"></div>
+      <div class="h" style="width:4.2%;aspect-ratio:1;left:44%;top:63%;background:#38bdf8"></div>
+      <div class="h" style="width:6.5%;aspect-ratio:1;left:55%;top:24%;background:#f97316"></div>
+      <div class="tieu-de" style="font-size:${phuKin ? 30 : 20}px"><small>Bài 3</small>Hệ Mặt Trời</div>
+      <div class="thanh-chay"><i></i></div>
+    </div>`;
+  const cuaSo = (tieuDe, diaChi, trang, ext) => `
+    <div class="cs">
+      <div class="the-tab"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <div class="tab"><i></i>${tieuDe}</div><div class="tab mo"><i></i>Hộp thư</div></div>
+      <div class="thanh"><span class="nut"></span><span class="nut"></span><div class="dia-chi">${diaChi}</div>${ext}</div>
+      <div class="trang">${trang}</div>
+    </div>`;
+  const khoaHoc = `
+    <div class="khoa"><div>${video(false)}<h2>Bài 3 · Hệ Mặt Trời</h2><p class="mo-ta">Thiên văn học nhập môn · 42 phút</p></div>
+      <div class="ds"><div><b></b>Bài 1 · Bầu trời đêm</div><div><b></b>Bài 2 · Mặt Trăng</div><div class="dang"><b></b>Bài 3 · Hệ Mặt Trời</div><div><b></b>Bài 4 · Sao chổi</div><div><b></b>Bài 5 · Dải Ngân Hà</div></div></div>`;
+  const chu = (n, h, p) => `<div class="chu"><div class="so">${n}</div><h1>${h}</h1><p>${p}</p></div>`;
+
+  let html = '';
+  if (so === '1') {
+    html = chu('Quay phim tab', 'Bấm 1 nút, quay ngay tab đang mở',
+      'Hoặc nhấn <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>. Ghi cả hình và tiếng — bạn vẫn nghe bình thường trong lúc quay.') +
+      cuaSo('Bài 3 · Hệ Mặt Trời', 'hoc.example.com/thien-van/bai-3', khoaHoc,
+        `<div class="ext sang"><img src="${icon}" alt=""><div class="goi-y">Quay tab này (Ctrl+Shift+Y)</div></div>`);
+  } else if (so === '2') {
+    html = chu('Tự động', 'Video tự phủ kín tab, hết thì tự dừng',
+      'Chỉ phóng to trong tab, không chiếm màn hình: bạn vẫn chuyển cửa sổ, mở tab khác, làm việc bình thường.') +
+      cuaSo('Bài 3 · Hệ Mặt Trời', 'hoc.example.com/thien-van/bai-3', video(true),
+        `<div class="ext"><img src="${icon}" alt=""><span class="rec">REC</span></div>`);
+  } else if (so === '3') {
+    const tep = (ten, ngay, co, moi) => `<div class="tep${moi ? ' moi' : ''}"><div class="ten"><i></i>${ten}</div><span>${ngay}</span><span>${co}</span></div>`;
+    html = chu('Riêng tư', 'Lưu MP4 ngay trên máy bạn',
+      'Tên file theo tiêu đề tab và giờ quay. Không tải lên đâu, không cần tài khoản. Chrome tắt giữa chừng vẫn giữ được phần đã quay.') +
+      cuaSo('Tải về', 'Tải về › Quay phim', `
+        <div class="thu-muc"><div class="duong">Tải về › <b>Quay phim</b></div>
+          <div class="tep dau"><div>Tên</div><span>Ngày</span><span>Dung lượng</span></div>
+          ${tep('Bài 3 · Hệ Mặt Trời 2026-12-01 20-15-04.mp4', 'Hôm nay', '1,9 GB', true)}
+          ${tep('Họp nhóm tuần 48 2026-11-28 09-00-31.mp4', '28/11', '1,2 GB')}
+          ${tep('Bài 2 · Mặt Trăng 2026-11-27 21-03-12.mp4', '27/11', '1,7 GB')}
+          ${tep('Hội thảo thiết kế 2026-11-25 14-30-55.mp4', '25/11', '2,4 GB')}
+          ${tep('Bài 1 · Bầu trời đêm 2026-11-24 20-41-09.mp4', '24/11', '1,5 GB')}
+        </div>
+        <div class="tai-xong"><i>✓</i>Đã lưu “Bài 3 · Hệ Mặt Trời …mp4”</div>`, '');
+  } else if (so === '4') {
+    html = chu('Tuỳ chọn', 'Chỉnh theo ý bạn',
+      'Thư mục lưu, hỏi nơi lưu mỗi lần, 1080p hoặc 720p, ghi thêm giọng từ micro để thuyết minh.') +
+      cuaSo('Quay phim tab — Tuỳ chọn', 'Tiện ích › Quay phim tab › Tuỳ chọn', '<iframe src="../extension/tuy-chon.html"></iframe>', '');
+  } else {
+    document.body.className = 'o';
+    html = `<img src="../extension/icon-128.png" alt=""><div><h1>Quay phim tab</h1><p>Bấm 1 nút, quay tab thành video MP4 ngay trên máy.</p></div>`;
+  }
+  document.body.insertAdjacentHTML('beforeend', html);
+</script>
+</body>
+</html>

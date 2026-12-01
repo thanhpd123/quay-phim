@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quyền riêng tư · Quay phim tab</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f5f2; --fg:#1c1b19; --mute:#6b6862; --line:#e3e0d9; --link:#c2410c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe7; --mute:#9b978f; --line:#34322e; --link:#fb923c; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 16px 56px; }
+  a { color: var(--link); } h1 { font-size: 28px; margin: 8px 0 4px; } h2 { font-size: 19px; margin-top: 28px; }
+  .mute { color: var(--mute); font-size: 14px; } code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+  li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a href="./">← Quay phim tab</a>
+  <h1>Chính sách quyền riêng tư</h1>
+  <p class="mute">Áp dụng cho tiện ích Chrome "Quay phim tab". Cập nhật 01/12/2026.</p>
+
+  <h2>Tóm tắt</h2>
+  <p>Quay phim tab <b>không thu thập, không gửi đi, không bán, không chia sẻ</b> dữ liệu nào của bạn. Video quay được chỉ lưu trên máy bạn. Tiện ích không có máy chủ, không có tài khoản, không có quảng cáo, không có công cụ thống kê, không kết nối mạng.</p>
+
+  <h2>Tiện ích ghi gì</h2>
+  <ul>
+    <li><b>Hình và tiếng của đúng tab bạn bấm quay</b>, chỉ từ lúc bạn bấm nút (hoặc phím tắt) đến lúc bạn dừng, video hết hoặc tab đóng. Biểu tượng hiện chữ <code>REC</code> đỏ trong suốt thời gian quay.</li>
+    <li><b>Giọng từ micro</b>: chỉ khi bạn tự bật tuỳ chọn "Ghi thêm giọng từ micro" (mặc định tắt) và cho phép Chrome dùng micro.</li>
+  </ul>
+
+  <h2>Dữ liệu được lưu ở đâu</h2>
+  <ul>
+    <li><b>Video:</b> trong lúc quay, được ghi dần vào bộ nhớ riêng của tiện ích trên máy bạn (để quay lâu không tốn RAM và cứu được phần đã quay nếu Chrome tắt đột ngột). Khi dừng, video được lưu vào thư mục Tải về trên máy bạn rồi bản tạm bị xoá.</li>
+    <li><b>Tuỳ chọn</b> (thư mục lưu, chất lượng, bật/tắt micro…): lưu bằng <code>chrome.storage.sync</code> — Chrome đồng bộ giữa các máy của bạn nếu bạn bật đồng bộ Chrome. Không chứa nội dung video.</li>
+    <li>Tiện ích <b>không đọc</b> nội dung trang web, mật khẩu, lịch sử duyệt web. Khi bắt đầu quay, tiện ích chỉ chèn vào tab đó một đoạn mã nhỏ để phóng to video lớn nhất và biết khi nào video hết.</li>
+  </ul>
+
+  <h2>Quyền tiện ích dùng</h2>
+  <ul>
+    <li><code>tabCapture</code>: ghi hình và tiếng của tab bạn chọn.</li>
+    <li><code>activeTab</code>, <code>scripting</code>: chỉ khi bạn bấm quay, lấy tiêu đề tab để đặt tên file và chèn đoạn mã phóng to video vào đúng tab đó. Không có quyền truy cập trang web nào khác.</li>
+    <li><code>offscreen</code>: trang chạy ngầm để ghi video (Chrome bắt buộc với tiện ích Manifest V3).</li>
+    <li><code>downloads</code>: lưu file video vào thư mục Tải về.</li>
+    <li><code>storage</code>: lưu tuỳ chọn và trạng thái đang quay.</li>
+  </ul>
+
+  <h2>Liên hệ</h2>
+  <p>Mã nguồn mở: <a href="https://github.com/thanhpd123/quay-phim">github.com/thanhpd123/quay-phim</a>. Câu hỏi về quyền riêng tư: mở <a href="https://github.com/thanhpd123/quay-phim/issues">Issue</a>.</p>
+</main>
+</body>
+</html>

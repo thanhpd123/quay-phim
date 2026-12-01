@@ -14,4 +14,5 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số theo 
 - Khung hình theo đúng tỉ lệ tab, không viền đen thừa.
 - Trang Tuỳ chọn: thư mục trong Tải về, hỏi nơi lưu mỗi lần, chất lượng 1080p/720p, phóng to, tự dừng, ghi thêm giọng từ micro.
 - Quay nhiều tab cùng lúc.
+- Biểu tượng, ảnh + mô tả cho Chrome Web Store, trang chính sách quyền riêng tư, `dong-goi.sh`. Tiện ích bản 1.0.0.
 - Chrome sập / máy tắt giữa lúc quay: lần mở Chrome sau tự lưu phần đã quay thành file `… (khôi phục).mp4`.

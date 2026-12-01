@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay phim tab</title>
+<meta name="description" content="Tiện ích Chrome: bấm 1 nút để quay hình và tiếng của tab đang mở, lưu thành file MP4 trên máy.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#f6f5f2; --fg:#1c1b19; --mute:#6b6862; --line:#e3e0d9; --link:#c2410c; --the:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141413; --fg:#ecebe7; --mute:#9b978f; --line:#34322e; --link:#fb923c; --the:#1e1d1b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
+  header { display: flex; align-items: center; gap: 16px; }
+  header img { width: 72px; height: 72px; margin: -8px; }
+  h1 { font-size: 34px; letter-spacing: -.02em; margin: 0; }
+  .phu { color: var(--mute); font-size: 18px; margin: 14px 0 28px; }
+  .anh { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 18px 0; }
+  h2 { font-size: 20px; margin-top: 36px; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  a { color: var(--link); }
+  .nut { display: inline-block; background: var(--fg); color: var(--bg); text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 600; }
+  .mute { color: var(--mute); font-size: 14px; }
+  kbd { font: 13px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--the); }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon.svg" alt=""><h1>Quay phim tab</h1></header>
+  <p class="phu">Tiện ích Chrome: bấm 1 nút (hoặc <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>) để quay hình và tiếng của tab đang mở, lưu thành file MP4 ngay trên máy. Miễn phí, mã nguồn mở, không gửi dữ liệu đi đâu.</p>
+  <p><a class="nut" href="https://github.com/thanhpd123/quay-phim">Mã nguồn & hướng dẫn cài</a></p>
+
+  <img class="anh" src="anh/anh-1-1280x800.png" width="1280" height="800" alt="Bấm biểu tượng tiện ích để quay tab đang mở">
+  <img class="anh" src="anh/anh-2-1280x800.png" width="1280" height="800" alt="Video tự phủ kín tab trong lúc quay" loading="lazy">
+
+  <h2>Làm được gì</h2>
+  <ul>
+    <li>Quay hình + tiếng của đúng tab đang mở; bạn vẫn nghe và vẫn dùng máy bình thường.</li>
+    <li>Video lớn nhất trên trang tự phủ kín tab (không chiếm màn hình), hết video thì tự dừng.</li>
+    <li>Lưu MP4 vào <code>Tải về/Quay phim/</code>, tên theo tiêu đề tab và giờ quay.</li>
+    <li>Quay lâu không tốn RAM; Chrome tắt đột ngột vẫn giữ được phần đã quay.</li>
+    <li>Tuỳ chọn: thư mục lưu, hỏi nơi lưu, 1080p/720p, ghi thêm giọng từ micro.</li>
+  </ul>
+
+  <h2>Giới hạn</h2>
+  <ul>
+    <li>Video có bảo vệ bản quyền (DRM) sẽ quay ra màn hình đen — do Chrome chặn.</li>
+    <li>Chỉ quay nội dung bạn có quyền ghi lại: bài giảng, buổi họp, video của chính bạn.</li>
+  </ul>
+
+  <p class="mute"><a href="quyen-rieng-tu.html">Chính sách quyền riêng tư</a> · <a href="https://github.com/thanhpd123/quay-phim/issues">Báo lỗi / góp ý</a></p>
+</main>
+</body>
+</html>
