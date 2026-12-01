@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quay phim tab — Tuỳ chọn</title>
+<style>
+  :root {
+    --nen: #f6f5f2; --the: #ffffff; --chu: #1c1b19; --mo: #6b6862; --vien: #e3e0d9;
+    --nhan: #c2410c; --nhan-nhat: #fff1e8; --ok: #15803d;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #141413; --the: #1e1d1b; --chu: #ecebe7; --mo: #9b978f; --vien: #34322e;
+      --nhan: #fb923c; --nhan-nhat: #2a1c12; --ok: #4ade80;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--nen); color: var(--chu);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 600px; margin: 0 auto; padding: 40px 16px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  h1 .cham { width: 12px; height: 12px; border-radius: 50%; background: #dc2626; }
+  .phu { color: var(--mo); margin: 0 0 28px; }
+  section {
+    background: var(--the); border: 1px solid var(--vien); border-radius: 12px;
+    padding: 4px 18px; margin-bottom: 16px;
+  }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mo); margin: 24px 0 8px 2px; }
+  .dong {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 14px 0; border-top: 1px solid var(--vien);
+  }
+  .dong:first-child { border-top: 0; }
+  .dong label, .dong .ten { font-weight: 550; flex: 1; min-width: 0; }
+  .dong small { display: block; color: var(--mo); font-weight: 400; font-size: 13px; }
+  input[type=text], select {
+    font: inherit; color: var(--chu); background: var(--nen); border: 1px solid var(--vien);
+    border-radius: 8px; padding: 7px 10px; min-width: 0;
+  }
+  input[type=text] { width: 190px; }
+  input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--nhan); outline-offset: 2px;
+  }
+  /* công tắc */
+  .cong-tac { position: relative; flex: none; width: 44px; height: 26px; }
+  .cong-tac input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .cong-tac span {
+    position: absolute; inset: 0; border-radius: 13px; background: var(--vien); transition: background .15s;
+    pointer-events: none;
+  }
+  .cong-tac span::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: transform .15s;
+  }
+  .cong-tac input:checked + span { background: var(--nhan); }
+  .cong-tac input:checked + span::after { transform: translateX(18px); }
+  .cong-tac input:focus-visible + span { outline: 2px solid var(--nhan); outline-offset: 2px; }
+  .ghi-chu { color: var(--mo); font-size: 13px; padding: 12px 0; }
+  a { color: var(--nhan); }
+  #bao {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--chu); color: var(--nen); padding: 8px 16px; border-radius: 8px;
+    opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; font-size: 14px;
+  }
+  #bao.hien { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #loi-mic { color: var(--nhan); font-size: 13px; padding: 0 0 12px; display: none; }
+  kbd {
+    font: 12px ui-monospace, monospace; border: 1px solid var(--vien); border-bottom-width: 2px;
+    border-radius: 4px; padding: 1px 5px; background: var(--nen);
+  }
+  @media (max-width: 480px) {
+    .dong.nhap { flex-wrap: wrap; }
+    .dong.nhap label { flex-basis: 100%; }
+    input[type=text] { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="cham" aria-hidden="true"></span>Quay phim tab</h1>
+  <p class="phu">Bấm biểu tượng tiện ích hoặc <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd> để bắt đầu / dừng quay tab đang mở.</p>
+
+  <h2>Lưu file</h2>
+  <section>
+    <div class="dong nhap">
+      <label for="thuMuc">Thư mục trong Tải về<small>Ví dụ: <code>Quay phim</code> hoặc <code>Bài giảng/Toán</code></small></label>
+      <input type="text" id="thuMuc" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="dong">
+      <label for="hoiNoiLuu">Hỏi nơi lưu mỗi lần<small>Hiện hộp chọn thư mục khi dừng quay</small></label>
+      <span class="cong-tac"><input type="checkbox" id="hoiNoiLuu"><span></span></span>
+    </div>
+    <div class="dong nhap">
+      <label for="chatLuong">Chất lượng<small>1080p nét hơn, file lớn hơn (~2,7 GB/giờ)</small></label>
+      <select id="chatLuong">
+        <option value="1080">1080p</option>
+        <option value="720">720p (~1,6 GB/giờ)</option>
+      </select>
+    </div>
+  </section>
+
+  <h2>Khi quay</h2>
+  <section>
+    <div class="dong">
+      <label for="phongTo">Phóng to video phủ kín tab<small>Video lớn nhất trên trang che hết phần còn lại, trả lại khi dừng</small></label>
+      <span class="cong-tac"><input type="checkbox" id="phongTo"><span></span></span>
+    </div>
+    <div class="dong">
+      <label for="tuDung">Tự dừng khi video hết<small>Đóng tab đang quay cũng tự dừng và lưu</small></label>
+      <span class="cong-tac"><input type="checkbox" id="tuDung"><span></span></span>
+    </div>
+    <div class="dong">
+      <label for="micro">Ghi thêm giọng từ micro<small>Trộn giọng bạn với tiếng của tab</small></label>
+      <span class="cong-tac"><input type="checkbox" id="micro"><span></span></span>
+    </div>
+    <div id="loi-mic" role="alert"></div>
+  </section>
+
+  <section>
+    <div class="ghi-chu">
+      Đổi phím tắt: <a href="#" id="phimTat">chrome://extensions/shortcuts</a>.
+      File chỉ lưu trên máy bạn, tiện ích không gửi dữ liệu đi đâu.
+      Video có bảo vệ bản quyền (DRM) sẽ quay ra màn hình đen.
+    </div>
+  </section>
+</main>
+<div id="bao" role="status" aria-live="polite"></div>
+<script src="tuy-chon.js"></script>
+</body>
+</html>

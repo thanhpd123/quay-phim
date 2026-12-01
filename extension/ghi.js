@@ -1,9 +1,11 @@
 // Trang offscreen: ghi hình + tiếng của tab, ghi từng đoạn vào OPFS (ổ đĩa riêng
 // của tiện ích) để quay lâu không tràn RAM, xong thì nhờ nen.js lưu ra Tải về.
 
+// Ưu tiên H.264 (mở được ở mọi nơi). Chrome Windows/macOS có AAC; Chrome Linux
+// chỉ có Opus; Chromium không mã H.264 thì để Chrome tự chọn (VP9).
 const KIEU = [
-  ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'mp4'],
   ['video/mp4;codecs=avc1,mp4a.40.2', 'mp4'],
+  ['video/mp4;codecs=avc1,opus', 'mp4'],
   ['video/mp4', 'mp4'],
   ['video/webm;codecs=vp9,opus', 'webm'],
   ['video/webm', 'webm'],
@@ -51,23 +53,53 @@ async function batDau(m) {
   }
 }
 
-async function batDau2({ tabId, streamId, title, thuMuc }) {
+async function batDau2({ tabId, streamId, title, thuMuc, rong = 1920, cao = 1080, bitrate = 6_000_000, micro }) {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: { mandatory: { chromeMediaSource: 'tab', chromeMediaSourceId: streamId } },
     video: {
       mandatory: {
         chromeMediaSource: 'tab',
         chromeMediaSourceId: streamId,
-        maxWidth: 1920,
-        maxHeight: 1080,
+        minWidth: rong,
+        maxWidth: rong,
+        minHeight: cao,
+        maxHeight: cao,
         maxFrameRate: 30,
       },
     },
   });
 
+  try {
+    return await ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro });
+  } catch (e) {
+    stream.getTracks().forEach((t) => t.stop());
+    throw e;
+  }
+}
+
+async function ghiStreamRa(stream, { tabId, title, thuMuc, bitrate, micro }) {
   loa ||= new AudioContext();
   const nguon = loa.createMediaStreamSource(stream);
-  nguon.connect(loa.destination);
+  nguon.connect(loa.destination); // vẫn nghe tiếng tab trong lúc quay
+
+  // Micro: trộn với tiếng tab vào 1 track, không phát micro ra loa (tránh vọng).
+  let amThanh = stream.getAudioTracks();
+  let mic = null;
+  let canhBao = '';
+  if (micro) {
+    try {
+      mic = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true },
+      });
+      const tron = loa.createMediaStreamDestination();
+      nguon.connect(tron);
+      loa.createMediaStreamSource(mic).connect(tron);
+      amThanh = tron.stream.getAudioTracks();
+    } catch {
+      canhBao = 'không dùng được micro (cấp quyền ở trang Tuỳ chọn), chỉ ghi tiếng tab';
+    }
+  }
+  const ghiStream = new MediaStream([...stream.getVideoTracks(), ...amThanh]);
 
   const [mime, duoi] = chonKieu();
   const goc = tenFile(title);
@@ -77,12 +109,12 @@ async function batDau2({ tabId, streamId, title, thuMuc }) {
   const fh = await thu.getFileHandle(tenOpfs, { create: true });
   const ghi = await fh.createWritable();
 
-  const rec = new MediaRecorder(stream, {
+  const rec = new MediaRecorder(ghiStream, {
     mimeType: mime || undefined,
-    videoBitsPerSecond: 5_000_000,
+    videoBitsPerSecond: bitrate,
     audioBitsPerSecond: 128_000,
   });
-  const phien = { rec, stream, nguon, fh, ghi, tenOpfs, hang: Promise.resolve(), loi: null };
+  const phien = { rec, stream, mic, nguon, fh, ghi, tenOpfs, hang: Promise.resolve(), loi: null };
   dangGhi.set(tabId, phien);
 
   rec.ondataavailable = (e) => {
@@ -100,7 +132,7 @@ async function batDau2({ tabId, streamId, title, thuMuc }) {
   stream.getVideoTracks()[0]?.addEventListener('ended', () => dung(tabId));
 
   rec.start(1000);
-  return { ok: true };
+  return { ok: true, canhBao };
 }
 
 function dung(tabId) {
@@ -113,6 +145,7 @@ function dung(tabId) {
 async function ketThuc(tabId, p, filename) {
   dangGhi.delete(tabId);
   p.stream.getTracks().forEach((t) => t.stop());
+  p.mic?.getTracks().forEach((t) => t.stop());
   p.nguon.disconnect();
   try {
     await p.hang;

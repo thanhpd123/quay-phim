@@ -1,0 +1,31 @@
+/* Phần tử được phủ kín tab khi đang quay (chèn bằng chrome.scripting.insertCSS). */
+[data-quay-phim] {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  filter: none !important;
+  clip-path: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  z-index: 2147483647 !important;
+  background: #000 !important;
+  object-fit: contain !important;
+  overflow: hidden !important;
+}
+[data-quay-phim]::backdrop {
+  background: #000 !important;
+}
