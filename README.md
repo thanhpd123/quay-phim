@@ -1,0 +1,26 @@
+# Quay phim tab
+
+Tiện ích Chrome: bấm 1 nút (hoặc `Ctrl+Shift+Y`) là quay hình + tiếng của đúng tab đang mở và lưu thành file MP4 trên máy.
+Vẫn dùng máy bình thường trong lúc quay (chuyển cửa sổ, mở tab khác). Không gửi dữ liệu đi đâu.
+
+## Cài thử (chưa có trên Chrome Web Store)
+1. Mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển**.
+2. **Tải tiện ích đã giải nén** → chọn thư mục `extension/`.
+3. Mở tab cần quay, bấm biểu tượng tiện ích (hoặc `Ctrl+Shift+Y`). Huy hiệu `REC` đỏ = đang quay. Bấm lần nữa để dừng.
+4. File nằm trong `Tải về/Quay phim/`.
+
+## Huy hiệu
+| Huy hiệu | Nghĩa |
+|---|---|
+| `REC` đỏ | Đang quay |
+| `…` xám | Đang dừng, đang lưu file |
+| `!` cam | Lỗi (rê chuột lên biểu tượng để xem), tự tắt sau 15 giây |
+
+## Giới hạn
+- Video có bảo vệ bản quyền (DRM) quay ra màn hình đen — Chrome chặn, không sửa được.
+- Không quay được trang `chrome://` và Chrome Web Store.
+
+## Cấu trúc
+- `extension/nen.js`: service worker — bật/tắt, huy hiệu, lưu file.
+- `extension/ghi.html`, `ghi.js`: trang offscreen — ghi bằng `MediaRecorder`, phát lại tiếng ra loa, ghi từng đoạn vào bộ nhớ riêng của tiện ích (OPFS) rồi lưu ra `Tải về`.
+- `khoi-phuc/`: phần lấy lại được từ bản cũ.

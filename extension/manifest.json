@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Quay phim tab",
+  "version": "0.1.0",
+  "description": "Bấm 1 nút để quay hình và tiếng của tab đang mở, lưu thành file MP4 trên máy. Không gửi dữ liệu đi đâu.",
+  "minimum_chrome_version": "126",
+  "action": { "default_title": "Quay tab này (Ctrl+Shift+Y)" },
+  "background": { "service_worker": "nen.js" },
+  "permissions": ["tabCapture", "offscreen", "storage", "downloads"],
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },
+      "description": "Bắt đầu / dừng quay tab đang mở"
+    }
+  }
+}
