@@ -16,7 +16,11 @@ Vẫn dùng máy bình thường trong lúc quay (chuyển cửa sổ, mở tab 
 | `…` xám | Đang dừng, đang lưu file |
 | `!` cam | Lỗi (rê chuột lên biểu tượng để xem), tự tắt sau 15 giây |
 
+## Khi Chrome sập giữa lúc quay
+Phần đã quay được ghi dần ra ổ đĩa. Lần mở Chrome sau, tiện ích tự lưu nó thành `… (khôi phục).mp4` trong `Tải về/Quay phim/`.
+
 ## Giới hạn
+- Chromium bản không có mã H.264 ghi ra MP4 chứa VP9/Opus (vẫn mở được bằng VLC, mpv, trình duyệt). Google Chrome thường ghi H.264/AAC.
 - Video có bảo vệ bản quyền (DRM) quay ra màn hình đen — Chrome chặn, không sửa được.
 - Không quay được trang `chrome://` và Chrome Web Store.
 

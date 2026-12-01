@@ -6,7 +6,7 @@
   "minimum_chrome_version": "126",
   "action": { "default_title": "Quay tab này (Ctrl+Shift+Y)" },
   "background": { "service_worker": "nen.js" },
-  "permissions": ["tabCapture", "offscreen", "storage", "downloads"],
+  "permissions": ["activeTab", "tabCapture", "offscreen", "storage", "downloads"],
   "commands": {
     "toggle": {
       "suggested_key": { "default": "Ctrl+Shift+Y", "mac": "Command+Shift+Y" },

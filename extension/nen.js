@@ -151,13 +151,17 @@ chrome.tabs.onUpdated.addListener(async (tabId, info) => {
   if (info.status === 'complete' && (await getRec()).includes(tabId)) badgeRec(tabId);
 });
 
-// Chrome khởi động lại: còn file tạm của lần quay bị ngắt → mở trang ghi để
-// nó lưu ra Tải về (ghi.js tự khôi phục khi mở).
-async function conFileTam() {
+// Lần quay trước bị ngắt (Chrome sập, máy tắt): trang ghi đã mất nhưng file
+// tạm còn trong OPFS → mở trang ghi, ghi.js tự lưu ra Tải về. Chạy mỗi lần
+// service worker khởi động (onStartup không chạy khi tiện ích vừa cài/cập nhật).
+async function khoiPhucNeuCan() {
+  if (await chrome.offscreen.hasDocument()) return;
   const thu = await navigator.storage.getDirectory();
-  for await (const [, h] of thu.entries()) if (h.kind === 'file') return true;
-  return false;
+  for await (const [, h] of thu.entries()) {
+    if (h.kind === 'file') return ensureOffscreen();
+  }
 }
-chrome.runtime.onStartup.addListener(async () => {
-  if (await conFileTam().catch(() => false)) ensureOffscreen().catch(() => {});
-});
+khoiPhucNeuCan().catch(() => {});
+// Có listener thì Chrome mới đánh thức service worker lúc mở máy / cài xong.
+chrome.runtime.onStartup.addListener(() => khoiPhucNeuCan().catch(() => {}));
+chrome.runtime.onInstalled.addListener(() => khoiPhucNeuCan().catch(() => {}));

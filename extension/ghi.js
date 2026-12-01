@@ -33,6 +33,10 @@ function tenFile(tieuDe) {
   return `${ten || 'Quay phim'} ${ngay}`;
 }
 
+// Gắn kiểu rõ ràng: file .crswap không có kiểu, Chrome sẽ lưu thành .txt.
+const urlVideo = (file, duoi) =>
+  URL.createObjectURL(new Blob([file], { type: duoi === 'mp4' ? 'video/mp4' : 'video/webm' }));
+
 function gui(m) {
   return chrome.runtime.sendMessage({ target: 'nen', ...m }).catch(() => {});
 }
@@ -116,7 +120,7 @@ async function ketThuc(tabId, p, filename) {
     if (p.loi) throw p.loi;
     const file = await p.fh.getFile();
     if (!file.size) throw new Error('không ghi được hình nào');
-    const url = URL.createObjectURL(file);
+    const url = urlVideo(file, filename.split('.').pop());
     gui({ type: 'save', tabId, url, filename, tenOpfs: p.tenOpfs });
   } catch (e) {
     gui({ type: 'error', tabId, msg: 'lưu file: ' + (e.message || e) });
@@ -127,30 +131,38 @@ async function ketThuc(tabId, p, filename) {
 async function xoaTam(tenOpfs, url) {
   if (url) URL.revokeObjectURL(url);
   tenDangDung.delete(tenOpfs);
-  try {
-    await (await navigator.storage.getDirectory()).removeEntry(tenOpfs);
-  } catch {}
+  const thu = await navigator.storage.getDirectory();
+  await thu.removeEntry(tenOpfs).catch(() => {});
+  await thu.removeEntry(tenOpfs + '.crswap').catch(() => {});
 }
 
 // Lần quay trước bị ngắt giữa chừng (Chrome tắt, máy sập): file tạm còn trong
 // OPFS → lưu ra Tải về với chữ "(khôi phục)".
 async function khoiPhuc() {
   const thu = await navigator.storage.getDirectory();
+  // Khi đang ghi, dữ liệu nằm trong "<tên>.crswap" (file gốc chỉ có khi close()),
+  // nên gom theo tên gốc và lấy bản lớn hơn.
+  const nhom = new Map();
   for await (const [ten, h] of thu.entries()) {
-    if (h.kind !== 'file' || tenDangDung.has(ten)) continue;
+    if (h.kind !== 'file') continue;
+    const goc = ten.replace(/\.crswap$/, '');
+    if (tenDangDung.has(goc)) continue;
     const file = await h.getFile();
+    if (!nhom.has(goc) || file.size > nhom.get(goc).size) nhom.set(goc, file);
+  }
+  for (const [ten, file] of nhom) {
     if (!file.size) {
-      await thu.removeEntry(ten).catch(() => {});
+      await xoaTam(ten);
       continue;
     }
     const m = ten.match(/^\d+_\d+_(.+)\.(mp4|webm)$/);
     const goc = m ? m[1] : ten.replace(/\.[^.]+$/, '');
     const duoi = m ? m[2] : 'webm';
     tenDangDung.add(ten);
-    const { thuMuc = 'Quay phim' } = await gui({ type: 'thu-muc' }) || {};
+    const { thuMuc = 'Quay phim' } = (await gui({ type: 'thu-muc' })) || {};
     gui({
       type: 'save',
-      url: URL.createObjectURL(file),
+      url: urlVideo(file, duoi),
       filename: `${thuMuc}/${goc} (khôi phục).${duoi}`,
       tenOpfs: ten,
     });
