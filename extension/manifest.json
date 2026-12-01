@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Quay phim tab",
+  "name": "Tab Recorder – Quay tab MP4",
+  "short_name": "Tab Recorder",
   "version": "1.0.0",
   "description": "Bấm 1 nút để quay hình và tiếng của tab đang mở, lưu thành file MP4 trên máy. Không gửi dữ liệu đi đâu.",
   "minimum_chrome_version": "126",

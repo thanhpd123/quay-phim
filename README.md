@@ -1,4 +1,4 @@
-# Quay phim tab
+# Tab Recorder – Quay tab MP4
 
 Tiện ích Chrome: bấm 1 nút (hoặc `Ctrl+Shift+Y`) là quay hình + tiếng của đúng tab đang mở và lưu thành file MP4 trên máy.
 Vẫn dùng máy bình thường trong lúc quay (chuyển cửa sổ, mở tab khác). Không gửi dữ liệu đi đâu.

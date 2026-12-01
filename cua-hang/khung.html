@@ -123,7 +123,7 @@
 
   let html = '';
   if (so === '1') {
-    html = chu('Quay phim tab', 'Bấm 1 nút, quay ngay tab đang mở',
+    html = chu('Tab Recorder', 'Bấm 1 nút, quay ngay tab đang mở',
       'Hoặc nhấn <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Y</kbd>. Ghi cả hình và tiếng — bạn vẫn nghe bình thường trong lúc quay.') +
       cuaSo('Bài 3 · Hệ Mặt Trời', 'hoc.example.com/thien-van/bai-3', khoaHoc,
         `<div class="ext sang"><img src="${icon}" alt=""><div class="goi-y">Quay tab này (Ctrl+Shift+Y)</div></div>`);
@@ -149,10 +149,10 @@
   } else if (so === '4') {
     html = chu('Tuỳ chọn', 'Chỉnh theo ý bạn',
       'Thư mục lưu, hỏi nơi lưu mỗi lần, 1080p hoặc 720p, ghi thêm giọng từ micro để thuyết minh.') +
-      cuaSo('Quay phim tab — Tuỳ chọn', 'Tiện ích › Quay phim tab › Tuỳ chọn', '<iframe src="../extension/tuy-chon.html"></iframe>', '');
+      cuaSo('Tab Recorder — Tuỳ chọn', 'Tiện ích › Tab Recorder › Tuỳ chọn', '<iframe src="../extension/tuy-chon.html"></iframe>', '');
   } else {
     document.body.className = 'o';
-    html = `<img src="../extension/icon-128.png" alt=""><div><h1>Quay phim tab</h1><p>Bấm 1 nút, quay tab thành video MP4 ngay trên máy.</p></div>`;
+    html = `<img src="../extension/icon-128.png" alt=""><div><h1>Tab Recorder</h1><p>Bấm 1 nút, quay tab thành video MP4 ngay trên máy.</p></div>`;
   }
   document.body.insertAdjacentHTML('beforeend', html);
 </script>

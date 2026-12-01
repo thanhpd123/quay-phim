@@ -1,7 +1,7 @@
 # Nộp tiện ích lên Chrome Web Store
 
 File nộp: `./dong-goi.sh` → `dist/quay-phim-<bản>.zip` (bản = `version` trong `extension/manifest.json`).
-Ảnh: `cua-hang/anh/` (chụp lại: `node cua-hang/chup.js`). Tên + mô tả ngắn lấy từ `manifest.json` (mô tả ≤ 132 ký tự, hiện 103).
+Ảnh: `cua-hang/anh/` (chụp lại: `node cua-hang/chup.js`). Tên + mô tả ngắn lấy từ `manifest.json`: tên **Tab Recorder – Quay tab MP4** (tên ngắn `Tab Recorder`), mô tả ≤ 132 ký tự (hiện 103).
 Tài khoản nhà phát triển: đã có (publisher `thanhpd123`, dùng chung với Mắt Agent) → **New item** → tải file zip lên.
 
 > Tránh bị từ chối: mô tả và ảnh **không** nhắc tên trang video nào, không nói "tải video". Chỉ nói "ghi lại tab: bài giảng, buổi họp, video của chính bạn".
