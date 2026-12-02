@@ -3,11 +3,14 @@
 Tiện ích Chrome: bấm 1 nút (hoặc `Ctrl+Shift+Y`) là quay hình + tiếng của đúng tab đang mở và lưu thành file MP4 trên máy.
 Vẫn dùng máy bình thường trong lúc quay (chuyển cửa sổ, mở tab khác). Không gửi dữ liệu đi đâu.
 
-## Cài thử (chưa có trên Chrome Web Store)
-1. Mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển**.
-2. **Tải tiện ích đã giải nén** → chọn thư mục `extension/`.
-3. Mở tab cần quay, bấm biểu tượng tiện ích (hoặc `Ctrl+Shift+Y`). Huy hiệu `REC` đỏ = đang quay. Bấm lần nữa để dừng.
-4. File nằm trong `Tải về/Quay phim/`.
+## Cài
+**[Tab Recorder trên Chrome Web Store](https://chromewebstore.google.com/detail/plmjncfakldaiopnpdhaogkldommjfpg)** → **Thêm vào Chrome**.
+
+Cài từ mã nguồn (bản đang phát triển): mở `chrome://extensions`, bật **Chế độ dành cho nhà phát triển** → **Tải tiện ích đã giải nén** → chọn thư mục `extension/`.
+
+## Dùng
+1. Mở tab cần quay, bấm biểu tượng tiện ích (hoặc `Ctrl+Shift+Y`). Huy hiệu `REC` đỏ = đang quay. Bấm lần nữa để dừng.
+2. File nằm trong `Tải về/Quay phim/`.
 
 Khi quay, video lớn nhất trên trang được phóng to phủ kín tab (chỉ trong tab, không chiếm màn hình) và tự dừng khi video hết.
 Tuỳ chọn: nhấp phải biểu tượng tiện ích → **Tuỳ chọn**.
